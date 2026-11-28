@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#161614">
+  <meta name="description" content="Race five rivals across an endless pixel-art desert and tune your muscle car with race winnings.">
+  <title>Racing Sands — Dune Run</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <main class="shell">
+    <header class="masthead">
+      <div class="identity"><span class="brand-mark" aria-hidden="true">▰</span><div><p class="eyebrow">OFF-ROAD ARCADE</p><h1>RACING <span>SANDS</span></h1></div></div>
+      <div class="wallet" aria-label="Gold balance"><span class="coin" aria-hidden="true">◆</span><strong id="gold">0</strong><span>GOLD</span></div>
+    </header>
+    <div class="race-layout">
+      <section class="race-panel" aria-labelledby="event-title">
+        <header class="event-bar"><div><span class="event-icon" aria-hidden="true">⚑</span><h2 id="event-title">Dune Run</h2></div><span><b>6</b> RACERS <i></i> <b>6</b> GATES</span></header>
+        <div class="viewport" id="viewport">
+          <canvas id="world" aria-label="3D desert race"></canvas>
+          <div class="screen-top"><div class="screen-stat"><span>CHECKPOINT</span><strong><b id="gate">0</b> / 6</strong></div><div class="screen-stat speed"><strong id="speed">000</strong><span>KM/H</span></div></div>
+          <div class="navigation" id="navigation" hidden><span id="direction">▲</span> <span id="distance"></span></div>
+          <div class="race-call" id="race-call" aria-live="polite"></div>
+          <div class="start-deck" id="start-deck"><p id="result" hidden></p><button id="start" class="primary" disabled><span aria-hidden="true">▶</span> START RACE</button><div id="load-status" role="status">Loading the desert…</div></div>
+          <div class="touch" id="touch" aria-label="Driving controls" hidden>
+            <div><button data-control="left" aria-label="Steer left">◀</button><button data-control="right" aria-label="Steer right">▶</button></div>
+            <div><button data-control="drift" aria-label="Handbrake">⤾</button><button data-control="brake" aria-label="Brake">▼</button><button data-control="gas" aria-label="Accelerate">▲</button></div>
+          </div>
+        </div>
+        <footer class="control-bar"><span class="control-label">CONTROLS</span><span><kbd>W</kbd><kbd>↑</kbd> Accelerate</span><span><kbd>A</kbd><kbd>D</kbd> Steer</span><span><kbd>S</kbd><kbd>↓</kbd> Brake</span><span><kbd>SPACE</kbd> Drift</span><button type="button" id="reset" disabled>↻ <span>Restart</span></button></footer>
+      </section>
+      <aside class="race-sidebar" aria-label="Race information">
+        <section class="panel route" aria-labelledby="route-title">
+          <header class="panel-head"><h2 id="route-title">Course map</h2><span>POINT TO POINT</span></header>
+          <canvas id="map" width="292" height="162" aria-label="Route showing six checkpoints and racer positions"></canvas>
+          <p class="map-key"><span><i></i> You</span><span><i></i> Next gate</span><span><i></i> Rival</span></p>
+        </section>
+        <section class="panel standings" aria-labelledby="standings-title">
+          <header class="panel-head"><h2 id="standings-title">Standings</h2><span id="race-time">00:00.0</span></header>
+          <ol id="standings"></ol>
+        </section>
+      </aside>
+    </div>
+    <section class="garage" aria-labelledby="garage-title">
+      <header class="garage-head"><div><p class="eyebrow">VEHICLE UPGRADES</p><h2 id="garage-title">The Garage</h2></div><p>Win a race to earn <b>250 gold</b>.</p></header>
+      <div id="upgrades" class="upgrade-grid"></div>
+      <p class="sr-only" id="shop-status" aria-live="polite"></p>
+    </section>
+  </main>
+  <script type="module" src="./main.js"></script>
+</body>
+</html>
